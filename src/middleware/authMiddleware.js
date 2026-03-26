@@ -1,4 +1,8 @@
 const jwt = require('jsonwebtoken');
+const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/authController');
+const methodNotAllowed = require('../middleware/methodNotAllowed');
 
 const authMiddleware = (req, res, next) => {
   try {

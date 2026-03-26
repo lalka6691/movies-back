@@ -22,11 +22,22 @@ app.get('/', (req, res) => {
   res.json({ message: 'Movie API работает' });
 });
 
-// Обработка 404 для несуществующих маршрутов
+// ⚠️ Обработка 405 для существующих маршрутов с неподдерживаемыми методами
+app.use('/auth', (req, res, next) => {
+  if (req.method !== 'POST') {
+    return res.status(405).json({
+      status: 'error',
+      message: `Метод ${req.method} не поддерживается для /auth. Доступные методы: POST`
+    });
+  }
+  next();
+});
+
+// ⚠️ Обработка 404 для несуществующих маршрутов
 app.use((req, res) => {
   res.status(404).json({
     status: 'error',
-    message: 'Маршрут не найден'
+    message: `Маршрут ${req.method} ${req.originalUrl} не найден`
   });
 });
 
